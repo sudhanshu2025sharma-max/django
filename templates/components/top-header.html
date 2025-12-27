@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Header</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", sans-serif;
+}
+
+/* ================= HEADER ================= */
+.top-header{
+    position: relative;
+    width: 100%;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg,#f5f2f2,#eef1ff);
+    overflow: hidden;
+}
+
+/* ===== Abstract shapes ===== */
+.top-header::before,
+.top-header::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    opacity:.15;
+    animation: float 8s infinite ease-in-out;
+}
+
+.top-header::before{
+    width:220px;
+    height:220px;
+    background:#5A7ACD;
+    top:-80px;
+    left:-60px;
+}
+
+.top-header::after{
+    width:160px;
+    height:160px;
+    background:#8ea3ff;
+    bottom:-70px;
+    right:-40px;
+    animation-delay: 2s;
+}
+
+
+.left ul{
+    list-style:none;
+    display:flex;
+    gap:1.2rem;
+}
+
+.left ul li{
+    position: relative;
+    cursor: pointer;
+    font-size:0.95rem;
+    font-weight:500;
+    color:#5A7ACD;
+    padding:0.3rem 0.2rem;
+    transition: color .3s ease;
+}
+
+/* underline animation */
+.left ul li::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    width:0%;
+    height:2px;
+    background:#5A7ACD;
+    transition: width .3s ease;
+}
+
+.left ul li:hover{
+    color:#2d4db8;
+}
+
+.left ul li:hover::after{
+    width:100%;
+}
+
+
+.right{
+    display:flex;
+    gap:1.1rem;
+}
+
+.right .icons{
+    width:38px;
+    height:38px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(6px);
+    cursor:pointer;
+    transition: transform .3s ease, background .3s ease;
+    z-index: 10;
+}
+
+.right .icons i{
+    color:#5A7ACD;
+    font-size:1.1rem;
+
+}
+
+/* hover animation */
+.right .icons:hover{
+    transform: translateY(-4px) scale(1.05);
+    background:#5A7ACD;
+}
+
+.right .icons:hover i{
+    color:#fff;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes float{
+    0%{ transform: translateY(0); }
+    50%{ transform: translateY(20px); }
+    100%{ transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="top-header">
+    <section class="left">
+        <ul>
+            <li>IITD Home</li>
+            <li>Web OPAC</li>
+            <li>Remote Access</li>
+            <li>E-Resources</li>
+        </ul>
+    </section>
+
+    <section class="right">
+        <span class="icons"><i class="fa-brands fa-facebook-f"></i></span>
+        <span class="icons"><i class="fa-brands fa-instagram"></i></span>
+        <span class="icons"><i class="fa-brands fa-x-twitter"></i></span>
+        <span class="icons"><i class="fa-brands fa-whatsapp"></i></span>
+    </section>
+</nav>
+
+</body>
+</html>
